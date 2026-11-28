@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Designer — Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #119bc4;
+  --deep: #4d8090;
+  --green: #00bd69;
+  --red: #a12b31;
+  --ink: #08090c;
+
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-stage: #eef3f8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-soft: #e0f2fe;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 36px -12px rgba(15, 23, 42, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top Header Bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #10b981 100%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+.brand-mark svg {
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+}
+
+header h1 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.25;
+}
+
+header small {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.dim-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(14, 165, 233, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Two-Column Workspace */
+main {
+  max-width: 1320px;
+  margin: 22px auto 36px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Left Preview Card */
+.preview {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+}
+
+.preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+}
+
+.tabs button,
+.actions button {
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+}
+
+.tabs button {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.tabs button:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.tabs button.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+}
+
+.stage-caption {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  background:
+    radial-gradient(#cbd5e1 1px, transparent 1px),
+    linear-gradient(180deg, #f1f5f9 0%, #e7eef6 100%);
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+}
+
+canvas {
+  display: block;
+  width: min(100%, 620px);
+  height: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.actions button {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  flex: 1 1 150px;
+  box-shadow: var(--shadow-sm);
+}
+
+.actions button:hover {
+  background: #f1f5f9;
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.actions button:active {
+  transform: translateY(0);
+}
+
+.actions button.primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+}
+
+.actions button.primary:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.36);
+}
+
+.notice {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid #bae6fd;
+  border-left: 4px solid var(--accent-primary);
+  color: #0c4a6e;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.notice.show {
+  display: block;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 12px 0 0;
+}
+
+/* Right Editor Panel */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel h2 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.panel-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.group {
+  border-top: 1px solid var(--border-subtle);
+  padding: 14px 0;
+}
+
+.group:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 11px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0 0 5px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 11px;
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+input:last-child,
+select:last-child,
+textarea:last-child {
+  margin-bottom: 0;
+}
+
+input[type=file] {
+  padding: 7px 9px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+input[type=file]::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+input[type=file]::file-selector-button:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Custom Range Sliders */
+.range-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.range-header label {
+  margin: 0;
+}
+
+.range-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #e2e8f0;
+  margin-bottom: 12px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+input[type=range]:last-child {
+  margin-bottom: 2px;
+}
+
+input[type=range]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--accent-primary-hover);
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+/* Hologram Settings Cards */
+.holo-box {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  margin-top: 12px;
+}
+
+.holo-box h3 {
+  margin: 0 0 10px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.holo-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: #e2e8f0;
+  color: var(--text-secondary);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+}
+
+.toggle-row:hover {
+  border-color: var(--border-strong);
+}
+
+.toggle-row input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-row label {
+  margin: 0;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.panel .hint {
+  margin-top: 12px;
+}
+
+/* Page Footer */
+footer.site-footer {
+  max-width: 1320px;
+  margin: 0 auto 28px;
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  border-top: 1px solid var(--border-subtle);
+}
+
+footer.site-footer p {
+  margin: 4px 0;
+}
+
+footer.site-footer strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 16px auto 24px;
+    padding: 0 14px;
+    gap: 16px;
+  }
+
+  .panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 14px;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+
+  .preview,
+  .panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .stage {
+    padding: 16px 10px;
+  }
+
+  canvas {
+    width: min(100%, 460px);
+    border-radius: 12px;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 10px 12px;
+  }
+
+  .actions button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Print Styles (Preserved & Polished) */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  header,
+  .panel,
+  .tabs,
+  .actions,
+  .hint,
+  .notice,
+  .stage-caption,
+  footer.site-footer {
+    display: none !important;
+  }
+
+  main {
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .preview {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .stage {
+    background: #fff;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  canvas {
+    width: 85.6mm;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 auto;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-group">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+        <circle cx="8" cy="11.5" r="2.2"></circle>
+        <path d="M5 16.5c.8-1.5 2-2.2 3-2.2s2.2.7 3 2.2"></path>
+        <line x1="13.5" y1="9.5" x2="18.5" y2="9.5"></line>
+        <line x1="13.5" y1="13" x2="17.5" y2="13"></line>
+      </svg>
+    </div>
+    <div>
+      <h1>Student ID Card Designer</h1>
+      <small>Front + Back • Editable demo layout</small>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Active: <strong id="activeSideLabel">Front Side</strong></span>
+    <span class="dim-badge">Canvas: 638 × 1013 px</span>
+  </div>
+</header>
+
+<main>
+  <section class="preview">
+    <div class="preview-topbar">
+      <div class="tabs" role="tablist" aria-label="Card side switcher">
+        <button id="frontTab" class="active" type="button" role="tab" aria-selected="true" onclick="showSide('front')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="12" r="2"></circle><path d="M14 10h4"></path><path d="M14 14h3"></path></svg>
+          Front Side
+        </button>
+        <button id="backTab" type="button" role="tab" aria-selected="false" onclick="showSide('back')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><rect x="14" y="12" width="4" height="4"></rect></svg>
+          Back Side
+        </button>
+      </div>
+      <span class="stage-caption">Live High-Resolution Preview</span>
+    </div>
+
+    <div class="stage">
+      <canvas id="card" width="638" height="1013" aria-label="Student card preview"></canvas>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="button" onclick="downloadCard()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download PNG
+      </button>
+      <button type="button" onclick="printCard()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print / Save PDF
+      </button>
+      <button type="button" onclick="resetDemo()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        Reset Sample
+      </button>
+    </div>
+
+    <div id="actionNotice" class="notice" role="status" aria-live="polite"></div>
+    <p class="hint">This is a DEMO layout. Replace the sample content and upload your own authorized photo, logo and signature. Export is a 638 × 1013 PNG.</p>
+  </section>
+
+  <aside class="panel" aria-label="Card editor panel">
+    <div class="panel-header">
+      <h2>Edit card information</h2>
+      <span class="panel-tag">Live Sync</span>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Institution &amp; Card Info</div>
+      <label for="college">College name</label>
+      <input id="college" value="Dollai Nowabpur Govt. College">
+      <label for="address">College address</label>
+      <input id="address" value="Chandina, Cumilla">
+      <label for="estd">Established / EIIN</label>
+      <input id="estd" value="Estd:1970, EIIN:105403">
+      <label for="department">Department</label>
+      <input id="department" value="abcd">
+      <label for="cardTitle">Card title</label>
+      <input id="cardTitle" value="abcd">
+    </div>
+
+    <div class="group">
+      <div class="group-title">Student Details</div>
+      <label for="name">Student name</label>
+      <input id="name" value="abcd">
+      <label for="roll">Roll No</label>
+      <input id="roll" value="1234">
+      <label for="className">Class</label>
+      <input id="className" value="abcd">
+      <label for="session">Session</label>
+      <input id="session" value="1234">
+      <label for="expiry">Expiry date</label>
+      <input id="expiry" value="1234">
+      <label for="blood">Blood group</label>
+      <input id="blood" value="abcd">
+    </div>
+
+    <div class="group">
+      <div class="group-title">Address, Contact &amp; QR</div>
+      <label for="father">Father</label>
+      <input id="father" value="abcd">
+      <label for="mother">Mother</label>
+      <input id="mother" value="abcd">
+      <label for="village">Village</label>
+      <input id="village" value="abcd">
+      <label for="post">Post Office</label>
+      <input id="post" value="abcd">
+      <label for="postcode">Post Code</label>
+      <input id="postcode" value="1234">
+      <label for="upazila">Upazila</label>
+      <input id="upazila" value="abcd">
+      <label for="district">District</label>
+      <input id="district" value="abcd">
+      <label for="nationality">Nationality</label>
+      <input id="nationality" value="abcd">
+      <label for="mobile">Mobile</label>
+      <input id="mobile" value="1234">
+      <label for="qrdata">QR code data (URL or text)</label>
+      <input id="qrdata" value="abcd 1234">
+      <label for="qrUpload">QR code image (optional)</label>
+      <input type="file" id="qrUpload" accept="image/*">
+    </div>
+
+    <div class="group">
+      <div class="group-title">Assets &amp; Hologram Settings</div>
+      <label for="photoUpload">Student photo</label>
+      <input type="file" id="photoUpload" accept="image/*">
+      <label for="logoUpload">College logo</label>
+      <input type="file" id="logoUpload" accept="image/*">
+      <label for="signUpload">Principal signature</label>
+      <input type="file" id="signUpload" accept="image/*">
+      <label for="holoUpload">Hologram / foil image (your own image)</label>
+      <input type="file" id="holoUpload" accept="image/*">
+
+      <div class="holo-box">
+        <h3>Front Side Hologram Settings <span class="holo-badge">Front</span></h3>
+        <div class="toggle-row">
+          <input type="checkbox" id="frontHoloShow">
+          <label for="frontHoloShow">Show Front Side Hologram</label>
+        </div>
+        <div class="range-header">
+          <label for="frontHoloX">Front X position</label>
+          <span class="range-val tabular" id="frontHoloXVal">186</span>
+        </div>
+        <input type="range" id="frontHoloX" min="0" max="500" value="186">
+
+        <div class="range-header">
+          <label for="frontHoloY">Front Y position</label>
+          <span class="range-val tabular" id="frontHoloYVal">375</span>
+        </div>
+        <input type="range" id="frontHoloY" min="0" max="900" value="375">
+
+        <div class="range-header">
+          <label for="frontHoloSize">Front size (বড় / ছোট)</label>
+          <span class="range-val tabular" id="frontHoloSizeVal">260</span>
+        </div>
+        <input type="range" id="frontHoloSize" min="30" max="420" value="260">
+
+        <div class="range-header">
+          <label for="frontHoloOpacity">Front transparency (স্বচ্ছতা)</label>
+          <span class="range-val tabular" id="frontHoloOpacityVal">35%</span>
+        </div>
+        <input type="range" id="frontHoloOpacity" min="5" max="100" value="35">
+      </div>
+
+      <div class="holo-box">
+        <h3>Back Side Hologram Settings <span class="holo-badge">Back</span></h3>
+        <div class="toggle-row">
+          <input type="checkbox" id="backHoloShow" checked>
+          <label for="backHoloShow">Show Back Side Hologram</label>
+        </div>
+        <div class="range-header">
+          <label for="backHoloX">Back X position</label>
+          <span class="range-val tabular" id="backHoloXVal">186</span>
+        </div>
+        <input type="range" id="backHoloX" min="0" max="500" value="186">
+
+        <div class="range-header">
+          <label for="backHoloY">Back Y position</label>
+          <span class="range-val tabular" id="backHoloYVal">375</span>
+        </div>
+        <input type="range" id="backHoloY" min="0" max="900" value="375">
+
+        <div class="range-header">
+          <label for="backHoloSize">Back size (বড় / ছোট)</label>
+          <span class="range-val tabular" id="backHoloSizeVal">260</span>
+        </div>
+        <input type="range" id="backHoloSize" min="30" max="420" value="260">
+
+        <div class="range-header">
+          <label for="backHoloOpacity">Back transparency (স্বচ্ছতা)</label>
+          <span class="range-val tabular" id="backHoloOpacityVal">35%</span>
+        </div>
+        <input type="range" id="backHoloOpacity" min="5" max="100" value="35">
+      </div>
+
+      <p class="hint">Front এবং Back সাইটের Show/Hide এবং পজিশন/সাইজ/স্বচ্ছতা সম্পূর্ণ আলাদা রাখা হয়েছে।</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>@ 2026 Al Amin | All rights Reserved |</p>
+  <p>Developed by <strong>AL AMIN</strong></p>
+</footer>
+
+<script>
+const CARD_W = 638, CARD_H = 1013;
+const canvas = document.getElementById('card'), ctx = canvas.getContext('2d');
+let side = 'front', photo = null, logo = null, signature = null, holo = null, qrImg = null;
+const $ = id => document.getElementById(id);
+const val = id => $(id).value;
+const C = { blue: '#0097d8', deep: '#4886a4', green: '#15994c', red: '#a12b31', ink: '#08090c', white: '#fff' };
+
+function roundedRect(x, y, w, h, r, fill) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
+function pathShape(points, fill) { ctx.beginPath(); ctx.moveTo(points[0][0], points[0][1]); for (let i = 1; i < points.length; i++)ctx.lineTo(points[i][0], points[i][1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+function text(t, x, y, size, color = C.ink, weight = 700, align = 'left', font = 'Arial') { ctx.fillStyle = color; ctx.font = `${weight} ${size}px ${font}`; ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y); }
+function fitText(t, x, y, maxW, size, color, weight = 700, align = 'left', font = 'Arial', minSize = 12) { ctx.font = `${weight} ${size}px ${font}`; while (ctx.measureText(t).width > maxW && size > minSize) { size -= 1; ctx.font = `${weight} ${size}px ${font}`; } text(t, x, y, size, color, weight, align, font); }
+function imageContain(img, x, y, w, h) { if (!img) return; let s = Math.min(w / img.width, h / img.height), dw = img.width * s, dh = img.height * s; ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); }
+function imageCover(img, x, y, w, h) { if (!img) return; let s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s, sx = (img.width - sw) / 2, sy = (img.height - sh) / 2; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h); ctx.restore(); }
+
+function syncSliderLabels() {
+  const map = [
+    ['frontHoloX', 'frontHoloXVal', ''],
+    ['frontHoloY', 'frontHoloYVal', ''],
+    ['frontHoloSize', 'frontHoloSizeVal', ' px'],
+    ['frontHoloOpacity', 'frontHoloOpacityVal', '%'],
+    ['backHoloX', 'backHoloXVal', ''],
+    ['backHoloY', 'backHoloYVal', ''],
+    ['backHoloSize', 'backHoloSizeVal', ' px'],
+    ['backHoloOpacity', 'backHoloOpacityVal', '%']
+  ];
+  map.forEach(([inputId, labelId, suffix]) => {
+    const inputEl = $(inputId);
+    const labelEl = $(labelId);
+    if (inputEl && labelEl) {
+      labelEl.textContent = `${inputEl.value}${suffix}`;
+    }
+  });
+}
+
+function base() {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+}
+
+function topFront() {
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(CARD_W, 0);
+  ctx.lineTo(CARD_W, 92);
+  ctx.quadraticCurveTo(CARD_W / 2, 242, 0, 92);
+  ctx.closePath();
+  ctx.fillStyle = C.deep;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(CARD_W, 0);
+  ctx.lineTo(CARD_W, 82);
+  ctx.quadraticCurveTo(CARD_W / 2, 232, 0, 82);
+  ctx.closePath();
+  ctx.fillStyle = C.blue;
+  ctx.fill();
+
+  fitText(val('college'), CARD_W / 2, 54, 596, 42, '#fff200', 800, 'center');
+  fitText(val('address'), CARD_W / 2, 95, 540, 28, '#0f172a', 800, 'center');
+  fitText(val('estd'), CARD_W / 2, 130, 500, 22, '#c42b3a', 800, 'center');
+}
+
+function drawFront() {
+  base();
+  topFront();
+
+  // Card title pill
+  roundedRect(212, 219, 214, 54, 27, C.green);
+  fitText(val('cardTitle'), CARD_W / 2, 257, 186, 33, '#ffffff', 800, 'center');
+
+  // Left vertical department pill (#92282e) with larger department text
+  roundedRect(32, 160, 104, 456, 52, '#92282e');
+  ctx.save();
+  ctx.translate(84, 388);
+  ctx.rotate(-Math.PI / 2);
+  fitText(val('department'), 0, 13, 428, 44, '#ffffff', 800, 'center', 'Arial', 20);
+  ctx.restore();
+
+  // Student photo frame
+  const px = 168, py = 288, pw = 302, ph = 320;
+  ctx.fillStyle = '#0891e6';
+  ctx.fillRect(px, py, pw, ph);
+
+  if (photo) {
+    imageCover(photo, px + 2, py + 2, pw - 4, ph - 4);
+  } else {
+    ctx.fillStyle = '#bae6fd';
+    ctx.beginPath(); ctx.ellipse(px + pw / 2, py + 115, 65, 76, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.moveTo(px + 24, py + ph - 2); ctx.lineTo(px + 24, py + 247); ctx.quadraticCurveTo(px + pw / 2, py + 181, px + pw - 24, py + 247); ctx.lineTo(px + pw - 24, py + ph - 2); ctx.closePath(); ctx.fill();
+    text('PHOTO', px + pw / 2, py + 296, 19, '#ffffff', 800, 'center');
+  }
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(px, py, pw, ph);
+
+  // Student fields below photo
+  const rows = [
+    { label: 'Name', key: 'name', color: '#c83232' },
+    { label: 'Roll No', key: 'roll', color: '#15994c' },
+    { label: 'Class', key: 'className', color: '#8b263e' },
+    { label: 'Session', key: 'session', color: '#111827' },
+    { label: 'Exp: Date', key: 'expiry', color: '#c83278' },
+    { label: 'Blood Group', key: 'blood', color: '#111827' }
+  ];
+
+  let y = 650;
+  rows.forEach(r => {
+    text(r.label, 68, y, 25, r.color, 800, 'left');
+    text(':', 242, y, 25, r.color, 800, 'left');
+    fitText(val(r.key), 260, y, 336, 25, r.color, 800, 'left');
+    y += 36;
+  });
+
+  // Bottom decorative wave & Principal signature
+  ctx.beginPath();
+  ctx.moveTo(0, 979);
+  ctx.quadraticCurveTo(357, 966, CARD_W, 722);
+  ctx.lineTo(CARD_W, CARD_H); ctx.lineTo(0, CARD_H);
+  ctx.closePath(); ctx.fillStyle = C.deep; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 992);
+  ctx.quadraticCurveTo(370, 981, CARD_W, 755);
+  ctx.lineTo(CARD_W, CARD_H); ctx.lineTo(0, CARD_H);
+  ctx.closePath(); ctx.fillStyle = C.blue; ctx.fill();
+
+  if (signature) {
+    imageContain(signature, 403, 857, 195, 69);
+  } else {
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(426, 913);
+    ctx.bezierCurveTo(440, 884, 450, 926, 462, 897);
+    ctx.bezierCurveTo(473, 877, 483, 923, 496, 898);
+    ctx.moveTo(510, 877); ctx.lineTo(504, 933);
+    ctx.moveTo(493, 909); ctx.bezierCurveTo(522, 902, 555, 898, 583, 905);
+    ctx.stroke();
+  }
+  text('Principal', 512, 968, 36, '#ffffff', 800, 'center');
+
+  // Independent Front hologram
+  drawHologram('front');
+}
+
+function drawBack() {
+  base();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(CARD_W, 0); ctx.lineTo(CARD_W, 28);
+  ctx.quadraticCurveTo(291, 56, 0, 230);
+  ctx.closePath(); ctx.fillStyle = '#59b6df'; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(CARD_W, 0); ctx.lineTo(CARD_W, 18);
+  ctx.quadraticCurveTo(291, 46, 0, 216);
+  ctx.closePath(); ctx.fillStyle = C.blue; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 890);
+  ctx.quadraticCurveTo(CARD_W / 2, 650, CARD_W, 890);
+  ctx.lineTo(CARD_W, CARD_H); ctx.lineTo(0, CARD_H);
+  ctx.closePath(); ctx.fillStyle = C.deep; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 920);
+  ctx.quadraticCurveTo(CARD_W / 2, 689, CARD_W, 920);
+  ctx.lineTo(CARD_W, CARD_H); ctx.lineTo(0, CARD_H);
+  ctx.closePath(); ctx.fillStyle = C.blue; ctx.fill();
+
+  roundedRect(98, 157, 442, 61, 30, C.green);
+  fitText('Personal Information', CARD_W / 2, 198, 412, 34, '#ffffff', 800, 'center');
+
+  text('Father', 68, 272, 25, '#111827', 800, 'left');
+  text(':', 169, 272, 25, '#111827', 800, 'left');
+  fitText(val('father'), 187, 272, 410, 25, '#111827', 800, 'left');
+
+  text('Mother', 68, 314, 25, '#111827', 800, 'left');
+  text(':', 169, 314, 25, '#111827', 800, 'left');
+  fitText(val('mother'), 187, 314, 410, 25, '#111827', 800, 'left');
+
+  text('Permanent Address :', 68, 365, 36, '#0097d8', 800, 'left');
+
+  const addrRows = [
+    ['Village', 'village'],
+    ['Post Office', 'post'],
+    ['Post Code', 'postcode'],
+    ['Upzilla', 'upazila'],
+    ['District', 'district'],
+    ['Nationality', 'nationality']
+  ];
+  let y = 406;
+  addrRows.forEach(r => {
+    text(r[0], 68, y, 25, '#111827', 800, 'left');
+    text(':', 226, y, 25, '#111827', 800, 'left');
+    fitText(val(r[1]), 243, y, 354, 25, '#111827', 800, 'left');
+    y += 34;
+  });
+
+  text('Mobile', 68, 612, 25, '#111827', 800, 'left');
+  text(':', 226, 612, 25, '#111827', 800, 'left');
+  fitText(val('mobile'), 243, 612, 354, 25, '#111827', 800, 'left');
+
+  const lx = 70, ly = 633, lw = 225, lh = 226;
+  ctx.fillStyle = '#fff200';
+  ctx.fillRect(lx, ly, lw, lh);
+  ctx.strokeStyle = '#d1d5db';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(lx, ly, lw, lh);
+
+  if (logo) {
+    imageContain(logo, lx + 6, ly + 6, lw - 12, lh - 12);
+  } else {
+    ctx.strokeStyle = '#15994c'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(lx + lw / 2, ly + lh / 2 - 4, 74, 0, Math.PI * 2); ctx.stroke();
+    text('COLLEGE', lx + lw / 2, ly + lh / 2 - 8, 19, '#111827', 800, 'center');
+    text('LOGO', lx + lw / 2, ly + lh / 2 + 17, 23, '#15994c', 800, 'center');
+  }
+
+  drawQR(354, 644, 212);
+
+  // Independent Back hologram
+  drawHologram('back');
+
+  text('If the card is found,', CARD_W / 2, 931, 33, '#ffffff', 700, 'center', 'Georgia');
+  fitText('Please return it to the above address.', CARD_W / 2, 973, 608, 29, '#ffffff', 700, 'center', 'Georgia');
+}
+
+function drawQR(x, y, size) {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 6, y - 6, size + 12, size + 12);
+  if (qrImg) { imageContain(qrImg, x, y, size, size); return; }
+  const n = 29, cell = size / n;
+  let seed = (val('qrdata') || '1234').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  function finder(cx, cy) { ctx.fillStyle = '#000'; ctx.fillRect(x + cx * cell, y + cy * cell, 7 * cell, 7 * cell); ctx.fillStyle = '#fff'; ctx.fillRect(x + (cx + 1) * cell, y + (cy + 1) * cell, 5 * cell, 5 * cell); ctx.fillStyle = '#000'; ctx.fillRect(x + (cx + 2) * cell, y + (cy + 2) * cell, 3 * cell, 3 * cell); }
+  for (let r = 0; r < n; r++)for (let c = 0; c < n; c++) { let v = ((r * 17 + c * 31 + seed + (r * c) % 11) % 7) < 3; if (v) { ctx.fillStyle = '#000'; ctx.fillRect(x + c * cell, y + r * cell, cell + .2, cell + .2); } }
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+}
+
+function drawHologram(targetSide) {
+  if (!holo) return;
+  const show = targetSide === 'front' ? $('frontHoloShow').checked : $('backHoloShow').checked;
+  if (!show) return;
+  const x = Number(val(targetSide === 'front' ? 'frontHoloX' : 'backHoloX'));
+  const y = Number(val(targetSide === 'front' ? 'frontHoloY' : 'backHoloY'));
+  const s = Number(val(targetSide === 'front' ? 'frontHoloSize' : 'backHoloSize'));
+  const op = Number(val(targetSide === 'front' ? 'frontHoloOpacity' : 'backHoloOpacity'));
+  const alpha = Math.max(0.05, Math.min(1, op / 100));
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  imageContain(holo, x, y, s, s);
+  ctx.restore();
+}
+
+function draw() {
+  syncSliderLabels();
+  if (side === 'front') drawFront();
+  else drawBack();
+}
+
+function showSide(s) {
+  side = s;
+  $('frontTab').classList.toggle('active', s === 'front');
+  $('backTab').classList.toggle('active', s === 'back');
+  $('frontTab').setAttribute('aria-selected', s === 'front' ? 'true' : 'false');
+  $('backTab').setAttribute('aria-selected', s === 'back' ? 'true' : 'false');
+  if ($('activeSideLabel')) {
+    $('activeSideLabel').textContent = s === 'front' ? 'Front Side' : 'Back Side';
+  }
+  draw();
+}
+
+function showNotice(msg) {
+  const box = $('actionNotice');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+
+function getCardFilename() {
+  const rawName = (val('name') || 'student-id').trim().toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+  const safeBase = rawName || 'student-id';
+  return `${safeBase}-${side}-card.png`;
+}
+
+function triggerAnchorDownload(href, filename, revokeUrl) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  if (revokeUrl) {
+    setTimeout(() => {
+      try { URL.revokeObjectURL(href); } catch (e) {}
+    }, 1500);
+  }
+}
+
+function downloadCard() {
+  draw();
+  const filename = getCardFilename();
+
+  const fallbackDataUrl = () => {
+    try {
+      const dataUrl = canvas.toDataURL('image/png');
+      triggerAnchorDownload(dataUrl, filename, false);
+      showNotice(`"${filename}" ডাউনলোড শুরু করা হয়েছে। ডাউনলোড না হলে "Print / Save PDF" ব্যবহার করুন অথবা ফোনের Screenshot নিন।`);
+    } catch (err) {
+      showNotice('এই অ্যাপের WebView-এ সরাসরি PNG ডাউনলোড ব্লক করা আছে। PNG বা PDF হিসেবে নিতে "Print / Save PDF" চাপুন অথবা ফোনের Screenshot ব্যবহার করুন।');
+    }
+  };
+
+  if (typeof canvas.toBlob === 'function') {
+    try {
+      canvas.toBlob(blob => {
+        if (!blob) {
+          fallbackDataUrl();
+          return;
+        }
+        try {
+          const blobUrl = URL.createObjectURL(blob);
+          triggerAnchorDownload(blobUrl, filename, true);
+          showNotice(`"${filename}" ডাউনলোড শুরু হয়েছে।`);
+        } catch (blobErr) {
+          fallbackDataUrl();
+        }
+      }, 'image/png', 1);
+    } catch (e) {
+      fallbackDataUrl();
+    }
+  } else {
+    fallbackDataUrl();
+  }
+}
+
+function printCard() {
+  draw();
+  try {
+    window.print();
+  } catch (e) {
+    showNotice('ব্রাউজার মেনু (⋮) থেকে "Print" অথবা "Share > Print" নির্বাচন করে PDF হিসেবে সেভ করুন।');
+  }
+}
+
+function loadImage(file, cb) { if (!file) return; const img = new Image(); img.onload = () => { cb(img); draw(); }; img.src = URL.createObjectURL(file); }
+$('photoUpload').addEventListener('change', e => loadImage(e.target.files[0], v => photo = v));
+$('logoUpload').addEventListener('change', e => loadImage(e.target.files[0], v => logo = v));
+$('signUpload').addEventListener('change', e => loadImage(e.target.files[0], v => signature = v));
+$('holoUpload').addEventListener('change', e => loadImage(e.target.files[0], v => holo = v));
+$('qrUpload').addEventListener('change', e => loadImage(e.target.files[0], v => qrImg = v));
+
+[
+  'frontHoloShow', 'frontHoloX', 'frontHoloY', 'frontHoloSize', 'frontHoloOpacity',
+  'backHoloShow', 'backHoloX', 'backHoloY', 'backHoloSize', 'backHoloOpacity'
+].forEach(id => {
+  $(id).addEventListener('input', draw);
+  $(id).addEventListener('change', draw);
+});
+
+document.querySelectorAll('input:not([type=file]):not([type=range]):not([type=checkbox])').forEach(el => el.addEventListener('input', draw));
+function resetDemo() { if (!confirm('Reset the sample fields and uploaded images?')) return; location.reload(); }
+
+draw();
+</script>
+</body>
+</html>
